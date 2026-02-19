@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.3.2/aframe/build/aframe-ar.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@6.1.1/dist/aframe-extras.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+</head>
+<body>
+    <a-scene embedded arjs="debugUIEnabled: false; detectionMode: mono; matrixCodeType: 3x3;">
+        <a-marker preset="hiro" type="pattern" url="marker.patt">
+            <!-- 3D model with animation -->
+            <a-entity id="model" gltf-model="model.glb" scale="2 2 2"></a-entity>
+            <a-entity id="playButton" geometry="primitive: box" material="color: green" position="0 1 -3" scale="0 0 0"></a-entity>
+            <a-entity id="stopButton" geometry="primitive: box" material="color: red" position="1 1 -3" scale="0 0 0"></a-entity>
+        </a-marker>
+        <a-entity camera></a-entity>
+    </a-scene>
+
+    <!-- Control Buttons -->
+    <div class="buttons">
+        <button onclick="playSpeech()">Говорить</button>
+        <button onclick="stopSpeech()">Стоп</button>
+        <button onclick="toggleAnimation()">Анимация</button>
+        <button onclick="prevAudio()">Каз.тілі</button>
+        <button onclick="nextAudio()">Рус.язык</button>
+    </div>
+
+    <audio id="voice" src="kazakh_speech1.wav"></audio>
+    <audio id="voice1" src="russian_speech1.wav"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
